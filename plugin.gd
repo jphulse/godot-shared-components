@@ -17,11 +17,12 @@ const SCENE_TRANSITIONS_PATH: String = "res://addons/jeremy_components/autoloads
 const AUTOLOAD_SETTING_PREFIX: String = "autoload/"
 
 
+
 ## Adds this plugin's autoloads when the plugin is enabled.
 func _enable_plugin() -> void:
+	
 	var save_manager_changed: bool = _try_add_plugin_autoload(SAVE_MANAGER_NAME, SAVE_MANAGER_PATH)
 	var scene_transitions_changed: bool = _try_add_plugin_autoload(SCENE_TRANSITIONS_NAME, SCENE_TRANSITIONS_PATH)
-
 	if save_manager_changed or scene_transitions_changed:
 		ProjectSettings.save()
 
